@@ -104,6 +104,37 @@ memes_cn/*
 
 ---
 
+## 常见问题：`git push` 提示 `Recv failure: Connection was reset`
+
+这是**访问 GitHub 的网络被中断**（防火墙、运营商、未走代理等），不是仓库地址写错。可依次尝试：
+
+1. **换稳定网络或开代理**  
+   能正常打开 [https://github.com](https://github.com) 后再执行 `git push`。若使用 Clash / V2 等，请确认系统代理或 **为 Git 设置 HTTP 代理**（端口按你本机软件为准，常见 `7890`、`10809`）：
+   ```bash
+   git config --global http.proxy http://127.0.0.1:7890
+   git config --global https.proxy http://127.0.0.1:7890
+   ```
+   不用代理时清除：
+   ```bash
+   git config --global --unset http.proxy
+   git config --global --unset https.proxy
+   ```
+
+2. **改用 SSH 远程地址**（在已配置 [SSH 密钥](https://docs.github.com/zh/authentication/connecting-to-github-with-ssh) 的前提下，有时比 HTTPS 更稳）：
+   ```bash
+   git remote set-url origin git@github.com:chenmory/fetch_memes.git
+   git push -u origin main
+   ```
+
+3. **尝试仅使用 HTTP/1.1**（少数网络环境下可缓解）：
+   ```bash
+   git config --global http.version HTTP/1.1
+   ```
+
+4. **检查 DNS**（如改为 `223.5.5.5`、`8.8.8.8`）或暂时关闭可能拦截 HTTPS 的安全软件后再试。
+
+---
+
 ## 免责声明
 
 - 图片与元数据来自第三方平台与网友，版权归原作者所有；本项目仅作技术演示，请勿用于商业用途或侵犯他人权益。
