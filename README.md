@@ -27,8 +27,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/fetchMemeImage.git
-cd fetchMemeImage
+git clone https://github.com/chenmory/fetch_memes.git
+cd fetch_memes
 ```
 
 ### 英文梗图（默认）
