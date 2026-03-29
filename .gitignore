@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.idea/
+.vscode/
+
+# 下载的梗图（保留空目录占位）
+memes/*
+!memes/.gitkeep
+memes_cn/*
+!memes_cn/.gitkeep
